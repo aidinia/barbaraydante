@@ -11,8 +11,6 @@
   --gilda: "Gilda Display", "Cormorant Garamond", Georgia, serif;
   --h1-color: #90a67e;
   --h2-color: #c08562;
-  --grain: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Cfilter id=%22p%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.012%22 numOctaves=%223%22 seed=%227%22 stitchTiles=%22stitch%22 result=%22n%22/%3E%3CfeDiffuseLighting in=%22n%22 surfaceScale=%221.4%22 diffuseConstant=%221%22 lighting-color=%22%23fff%22 result=%22l%22%3E%3CfeDistantLight azimuth=%2255%22 elevation=%2250%22/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23p)%22/%3E%3C/svg%3E");
-  --grain2: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Cfilter id=%22p2%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.012%22 numOctaves=%223%22 seed=%227%22 stitchTiles=%22stitch%22 result=%22n%22/%3E%3CfeDiffuseLighting in=%22n%22 surfaceScale=%221.4%22 diffuseConstant=%221%22 lighting-color=%22%23fff%22 result=%22l%22%3E%3CfeDistantLight azimuth=%2255%22 elevation=%2250%22/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer in=%22l%22%3E%3CfeFuncR type=%22linear%22 slope=%220.1%22 intercept=%220.9%22/%3E%3CfeFuncG type=%22linear%22 slope=%220.16%22 intercept=%220.84%22/%3E%3CfeFuncB type=%22linear%22 slope=%220.28%22 intercept=%220.72%22/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23p2)%22/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -51,6 +49,7 @@ h2, h3, h4 {
   font-family: var(--gilda);
   font-weight: 500;
   color: var(--h2-color);
+  margin-bottom: 30px;
 }
 
 /* Hero */
@@ -94,9 +93,9 @@ h2, h3, h4 {
   pointer-events: none;
 }
 
-.accent-left { left: 0; }
+.accent-left { left: min(0px, (100vw - 1500px) * 0.35); }
 
-.accent-right { right: 0; }
+.accent-right { right: min(0px, (100vw - 1500px) * 0.25); }
 
 .hero-mobile {
   display: none;
@@ -193,7 +192,6 @@ h2, h3, h4 {
 /* Framed sections */
 .frame {
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -210,13 +208,13 @@ h2, h3, h4 {
 .frame::after {
   content: "";
   position: absolute;
-  z-index: 2;
+  z-index: 0;
   top: 50%;
   width: 130px;
   height: auto;
   aspect-ratio: 98.25 / 461.25;
   transform: translateY(-50%);
-  background: url("img/ornaments2/vines2.svg") center / contain no-repeat;
+  background: url("img/ornaments/section.png") center / contain no-repeat;
   opacity: 0.8;
   pointer-events: none;
 }
@@ -224,62 +222,42 @@ h2, h3, h4 {
 .frame::before { left: 0; }
 .frame::after { right: 0; transform: translateY(-50%) scaleX(-1); }
 
-/* Each section shows a vine on only one side, alternating left/right;
-   the first sections use the starry vine, the later ones vines2. */
-#historia-intro::before,
 #historia::after,
 #programa::after,
 #preguntas::after,
+#preguntas::before,
+#alojarse::before,
+#viaje::before ,
 #regalos::before {
   content: none;
 }
 
-#historia-intro::after {
-  background-image: url("img/ornaments2/starryvines.svg");
-}
-
 #historia::before {
-  background-image: url("img/ornaments/Section%20left.svg");
+  background-image: url("img/ornaments/Section%20left.png");
   top: 0;
   height: 100%;
   width: auto;
+  aspect-ratio: 664 / 1059;
   max-width: none;
-  aspect-ratio: 498 / 794.25;
+  background-size: contain;
+  background-position: left center;
+  transform: none;
+}
+
+
+
+#regalos::after {
+  background-image: url("img/ornaments/Section%20corner.png");
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 847 / 1076;
   transform: none;
 }
 
 #programa::before {
-  background-image: url("img/ornaments/section%20tree.svg");
-  top: 0;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  aspect-ratio: 292.5 / 810;
-  transform: none;
-}
-
-#preguntas::before {
-  background-image: url("img/ornaments/horizontal%20forest.svg");
-  top: auto;
-  bottom: 0;
-  left: 50%;
-  width: min(900px, 92%);
-  height: auto;
-  aspect-ratio: 1050.75 / 404.25;
-  transform: translateX(-50%);
-}
-
-#regalos::after {
-  background-image: url("img/ornaments/section%20corner.svg");
-  top: 0;
-  right: 0;
-  width: 30%;
-  aspect-ratio: 635.25 / 523.5;
-  transform: none;
-}
-
-#alojarse::before {
-  background-image: url("img/ornaments/corner%201.svg");
+  background-image: url("img/ornaments/corner%201.png");
   top: 0;
   left: 0;
   width: 30%;
@@ -288,7 +266,7 @@ h2, h3, h4 {
 }
 
 #alojarse::after {
-  background-image: url("img/ornaments/flowers.svg");
+  background-image: url("img/ornaments/flowers.png");
   top: auto;
   bottom: 0;
   right: 0;
@@ -299,30 +277,53 @@ h2, h3, h4 {
 }
 
 
-/* Viaje: a flower-lined path along the bottom instead of a side vine */
-#viaje::before,
-#viaje::after {
-  top: auto;
-  bottom: 0;
-  height: auto;
+#rsvp::after {
+  background-image: url("img/ornaments/Section%20left.png");
+  top: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 664 / 1059;
+  max-width: none;
+  background-size: contain;
+  background-position: left center;
   transform: none;
 }
 
-#viaje::before {
-  left: 0;
-  width: min(480px, 42%);
-  aspect-ratio: 481.5 / 219.75;
-  background-image: url("img/ornaments/path%20left.svg");
+#rsvp::after {
+  transform: scaleX(-1);
 }
+
 
 #viaje::after {
-  right: 0;
-  width: min(430px, 42%);
-  aspect-ratio: 428.88 / 237;
-  background-image: url("img/ornaments/path%20right.svg");
+  top: 0;
+  transform: none;
 }
 
-/* Despedida: framed on all four sides by dedicated artwork instead of the vines */
+#viaje {
+  flex-direction: column;
+  align-items: center;
+}
+
+.viaje-path {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 1.5rem;
+  pointer-events: none;
+}
+
+.viaje-path-left,
+.viaje-path-right {
+  width: min(480px, 42%);
+  height: auto;
+}
+
+.viaje-path-right {
+  width: min(430px, 42%);
+}
+
 .despedida-frame {
   position: relative;
   min-height: 100vh;
@@ -340,7 +341,7 @@ h2, h3, h4 {
 
 .despedida-edge {
   position: absolute;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -387,7 +388,6 @@ h2, h3, h4 {
 .card h2::before { margin-right: 0.15em; }
 .card h2::after { margin-left: 0.15em; }
 
-/* Alternate the fairy before/after the title, section to section. */
 #historia .card h2::before,
 #alojarse .card h2::before,
 #preguntas .card h2::before {
@@ -400,7 +400,6 @@ h2, h3, h4 {
   content: "";
 }
 
-#historia-intro .card h2::after,
 #viaje .card h2::after,
 #programa .card h2::after,
 #regalos .card h2::after {
@@ -409,8 +408,36 @@ h2, h3, h4 {
 
 .card p {
   margin: 0 auto;
-  max-width: 56ch;
+  max-width: 100%;
   font-size: 1.4rem;
+}
+
+.venue-map {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 4 / 3;
+  margin: 2rem auto 0;
+  border: 1px solid rgba(47, 74, 42, 0.25);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(47, 74, 42, 0.15);
+  overflow: hidden;
+  filter: sepia(25%) saturate(85%) brightness(1.02);
+}
+
+.venue-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.venue-map-tint {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cream);
+  opacity: 0.2;
+  pointer-events: none;
 }
 
 .card p:first-of-type::first-letter {
@@ -421,8 +448,6 @@ h2, h3, h4 {
 }
 
 .card .gallery { margin-top: 2.5rem; }
-
-#historia-intro { padding-bottom: 1rem; }
 
 /* Gallery */
 .gallery {
@@ -590,6 +615,8 @@ details p { margin: 0 0 1.2rem; color: var(--ink); }
 }
 
 .puzzle-card {
+  display: flex;
+  flex-direction: column;
   max-height: 90vh;
   overflow-y: auto;
   padding: 2.6rem 2.2rem;
@@ -626,7 +653,9 @@ details p { margin: 0 0 1.2rem; color: var(--ink); }
 .puzzle-scramble {
   position: relative;
   width: 100%;
-  min-height: 380px;
+  flex: 1 1 380px;
+  min-height: 180px;
+  max-height: 420px;
   background: rgba(255, 255, 255, 0.25);
   border: 1px dashed rgba(47, 74, 42, 0.3);
 }
@@ -722,7 +751,7 @@ body.modal-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 1.3rem;
-  max-width: 440px;
+  max-width: 75%;
   margin: 2rem auto 0;
   text-align: left;
 }
@@ -731,12 +760,12 @@ body.modal-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   color: var(--ink);
 }
 
 .rsvp-form span {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--bark);
@@ -747,7 +776,7 @@ body.modal-open { overflow: hidden; }
 .rsvp-form input[type="number"],
 .rsvp-form textarea {
   font-family: var(--body);
-  font-size: 1rem;
+  font-size: 1.15rem;
   padding: 0.5rem 0.1rem;
   border: none;
   border-bottom: 1px solid rgba(47, 74, 42, 0.3);
@@ -818,40 +847,11 @@ body.modal-open { overflow: hidden; }
 .rsvp-feedback-success { color: var(--forest); }
 
 @media (max-width: 860px) {
-  /* Instead of hiding the ornaments outright, shrink each one to ~20% of
-     its desktop size, still flush against the edge it's anchored to. They
-     stay fully intact (background: center / contain just scales the whole
-     artwork down) instead of being cropped to a random, possibly-blank
-     sliver, and .frame clips anything that still pokes out. */
-  .frame { overflow: hidden; }
-
   .frame::before,
-  .frame::after { width: 32px; }
+  .frame::after { display: none; }
 
-  /* These three are height-driven on desktop (a full-height side vine, a
-     half-viewport flower spray) — keep that height as-is so they stay the
-     same proportion of the section, just narrow the width and crop to fill
-     it instead of shrinking the whole image into empty space. */
-  #historia::before,
-  #programa::before,
-  #alojarse::after {
-    width: 72px;
-    background-size: cover;
-  }
+  .viaje-path { display: none; }
 
-  #preguntas::before { width: 32vw; }
-
-  #regalos::after,
-  #alojarse::before { width: 40%; }
-
-  #viaje::before,
-  #viaje::after { width: 20%; }
-
-  /* Despedida's left/right artwork is full-height with no aspect-ratio cap,
-     so on a tall mobile section it stretches to 200px+ a side and overlaps
-     the card. Keep the full height (it still wraps the content top to
-     bottom) but narrow the width and crop with object-fit so it retreats
-     toward the screen edges instead of crowding the center. */
   .despedida-left,
   .despedida-right {
     width: 48px;
@@ -860,8 +860,11 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (max-width: 560px) {
+  p { font-size: 0.9rem; }
+
   .accent { display: none; }
   .hero-bottom { display: none; }
+  .card p { max-width: 100%; font-size: 1.05rem; }
 
   .hero-mobile { display: block; }
 
@@ -908,11 +911,31 @@ body.modal-open { overflow: hidden; }
   .hero { padding: 5rem 1.25rem; }
   .despedida-frame { padding: 4rem 1.5rem; }
   .despedida-left, .despedida-right { height: 55%; top:13% }
-  .puzzle-card { padding: 2.2rem 1.25rem; }
-  .puzzle-scramble { min-height: 320px; }
+  .puzzle-card { padding: 1.8rem 1.25rem; }
+  .puzzle-scramble { flex-basis: 260px; }
   .countdown { gap: 0.8rem; }
   .countdown span { font-size: 2rem; }
   .countdown div { min-width: 3.6rem; }
+}
+
+@media (max-height: 650px) {
+  .puzzle-card { padding: 1.2rem 1.25rem; }
+  .puzzle-eyebrow { margin-bottom: 0.2rem; }
+  .puzzle-title { margin-bottom: 0.4rem; }
+  .puzzle-hint { margin-bottom: 0.7rem; }
+  .puzzle-scramble { min-height: 150px; }
+  .puzzle-feedback { margin-top: 0.5rem; }
+  .puzzle-actions { margin-top: 0.5rem; }
+}
+
+@media (max-height: 450px) {
+  .puzzle-card { padding: 0.8rem 1.25rem; }
+  .puzzle-eyebrow { display: none; }
+  .puzzle-title { font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .puzzle-hint { font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .puzzle-scramble { min-height: 110px; }
+  .puzzle-feedback { min-height: 0; margin-top: 0.3rem; }
+  .puzzle-actions { margin-top: 0.3rem; }
 }
 
 /* Floating RSVP button */
@@ -954,4 +977,14 @@ body.modal-open { overflow: hidden; }
 
 @media (max-width: 560px) {
   .rsvp-float { right: 1rem; bottom: 1rem; padding: 0.7rem 1.2rem; font-size: 0.8rem; }
+
+  .puzzle-actions { flex-wrap: nowrap; gap: 0.6rem; }
+
+  .puzzle-check,
+  .puzzle-skip {
+    flex: 1 1 0;
+    padding: 0.7rem 0.6rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
 }

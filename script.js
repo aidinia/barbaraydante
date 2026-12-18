@@ -3,15 +3,28 @@
   const dialog = document.getElementById("puzzleGate");
   if (!dialog) return;
 
-  const forceShow = new URLSearchParams(location.search).get("puzzle") === "1";
-  if (!forceShow && localStorage.getItem(STORAGE_KEY) === "1") return;
-
   const rows = [
     [1, 2, 3],
     [4, 5, 6, 7, 8, 9],
     [10, 11, 12, 13],
   ];
-  const SCALE = 0.6;
+  const NATURAL_SIZE = {
+    1: { w: 155, h: 186 },
+    2: { w: 218, h: 171 },
+    3: { w: 184, h: 176 },
+    4: { w: 179, h: 170 },
+    5: { w: 194, h: 165 },
+    6: { w: 157, h: 171 },
+    7: { w: 120, h: 165 },
+    8: { w: 181, h: 168 },
+    9: { w: 200, h: 165 },
+    10: { w: 149, h: 113 },
+    11: { w: 167, h: 115 },
+    12: { w: 154, h: 113 },
+    13: { w: 113, h: 117 },
+  };
+  const MAX_SCALE = 0.6;
+  const MIN_SCALE = 0.22;
 
   const scramble = dialog.querySelector("#puzzleScramble");
   const feedback = dialog.querySelector("#puzzleFeedback");
@@ -135,15 +148,32 @@
     });
   }
 
+  function computeScale() {
+    const zoneRect = scramble.getBoundingClientRect();
+    if (!zoneRect.width || !zoneRect.height) return MAX_SCALE;
+    const widestRow = Math.max(
+      ...rows.map((row) => row.reduce((sum, id) => sum + NATURAL_SIZE[id].w, 0))
+    );
+    const tallestTile = Math.max(
+      ...Object.values(NATURAL_SIZE).map((size) => size.h)
+    );
+    const widthFitScale = (zoneRect.width * 0.92) / widestRow;
+    const heightFitScale = zoneRect.height / 3 / tallestTile;
+    const fitScale = Math.min(widthFitScale, heightFitScale);
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, fitScale));
+  }
+
   function createTiles() {
     placedRects.length = 0;
     scramble.querySelectorAll(".puzzle-tile").forEach((t) => t.remove());
+
+    const scale = computeScale();
 
     rows.forEach((row, rowIndex) => {
       row.forEach((id) => {
         const tile = document.createElement("img");
         tile.className = "puzzle-tile";
-        tile.src = "img/ornaments/puzzle" + id + ".svg";
+        tile.src = "img/puzzle/puzzle" + id + ".svg";
         tile.alt = "";
         tile.draggable = false;
         tile.dataset.puzzle = String(id);
@@ -151,8 +181,8 @@
         scramble.appendChild(tile);
 
         const place = () => {
-          tile.style.width = Math.round(tile.naturalWidth * SCALE) + "px";
-          tile.style.height = Math.round(tile.naturalHeight * SCALE) + "px";
+          tile.style.width = Math.round(tile.naturalWidth * scale) + "px";
+          tile.style.height = Math.round(tile.naturalHeight * scale) + "px";
           positionTileRandomly(tile);
         };
         if (tile.complete && tile.naturalWidth) {
@@ -217,9 +247,9 @@
     { once: true }
   );
 
-  createTiles();
   document.body.classList.add("modal-open");
   dialog.showModal();
+  createTiles();
 })();
 
 const lightbox = document.querySelector(".lightbox");
