@@ -252,6 +252,127 @@
   createTiles();
 })();
 
+(function () {
+  const gate = document.getElementById("darkGate");
+  if (!gate) return;
+
+  // Mobile uses its own 2-lamp/2-star set, aligned to the different hero
+  // artwork shown below 560px; desktop keeps its 3-lamp/3-star set. Only one
+  // set is picked (at load time) and the other is removed from the DOM.
+  const isMobile = window.matchMedia("(max-width: 560px)").matches;
+  const activeAnchors = isMobile
+    ? [gate.querySelector(".gate-mobile-anchor")]
+    : [
+        gate.querySelector(".gate-star-anchor-left"),
+        gate.querySelector(".gate-star-anchor-right"),
+      ];
+
+  gate
+    .querySelectorAll(".gate-star-anchor-left, .gate-star-anchor-right, .gate-mobile-anchor")
+    .forEach((anchor) => {
+      if (!activeAnchors.includes(anchor)) anchor.remove();
+    });
+
+  const overlay = document.getElementById("darkGateOverlay");
+  const lamps = activeAnchors.flatMap((a) => Array.from(a.querySelectorAll(".gate-lamp")));
+  const stars = activeAnchors.flatMap((a) => Array.from(a.querySelectorAll(".gate-star")));
+  const litLamps = new Set();
+  const DROP_RADIUS = 70;
+
+  document.body.classList.add("gate-open");
+
+  // Fraction of each lamp's own crop where its glow actually sits (measured
+  // directly from the image files), not just an assumed center.
+  const LAMP_GLOW_FRACTION = {
+    gateLamp1: { x: 0.842, y: 0.854 },
+    gateLamp2: { x: 0.889, y: 0.874 },
+    gateLamp3: { x: 0.926, y: 0.846 },
+    gateLamp1Mobile: { x: 0.585, y: 0.853 },
+    gateLamp2Mobile: { x: 0.789, y: 0.876 },
+  };
+
+  function lampCenter(lamp) {
+    const r = lamp.getBoundingClientRect();
+    const f = LAMP_GLOW_FRACTION[lamp.id] || { x: 0.5, y: 0.85 };
+    return { x: r.left + r.width * f.x, y: r.top + r.height * f.y };
+  }
+
+  function updateOverlay() {
+    overlay.style.opacity = String(Math.max(0, 0.9 - litLamps.size * 0.3));
+    if (litLamps.size >= lamps.length) finishGate();
+  }
+
+  let gateFinished = false;
+  function finishGate() {
+    if (gateFinished) return;
+    gateFinished = true;
+    gate.classList.add("gate-done");
+    document.dispatchEvent(new CustomEvent("gate:done"));
+    setTimeout(() => {
+      gate.remove();
+      document.body.classList.remove("gate-open");
+    }, 700);
+  }
+
+  const skipBtn = document.getElementById("darkGateSkip");
+  if (skipBtn) skipBtn.addEventListener("click", finishGate);
+
+  function tryLight(dropX, dropY) {
+    for (const lamp of lamps) {
+      if (litLamps.has(lamp)) continue;
+      const c = lampCenter(lamp);
+      if (Math.hypot(dropX - c.x, dropY - c.y) < DROP_RADIUS) {
+        litLamps.add(lamp);
+        lamp.classList.add("lit");
+        updateOverlay();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  stars.forEach((star) => {
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    star.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      star.classList.add("dragging");
+      const r = star.getBoundingClientRect();
+      offsetX = e.clientX - r.left;
+      offsetY = e.clientY - r.top;
+      // Freeze current rendered size/position in pixels, then move the star
+      // to be a direct child of the gate so dragging math (relative to the
+      // gate) stays correct once it's out of its percentage-positioned
+      // anchor wrapper.
+      star.style.width = r.width + "px";
+      star.style.height = r.height + "px";
+      const gateRect = gate.getBoundingClientRect();
+      star.style.left = r.left - gateRect.left + "px";
+      star.style.top = r.top - gateRect.top + "px";
+      gate.appendChild(star);
+      star.setPointerCapture(e.pointerId);
+    });
+
+    star.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const gateRect = gate.getBoundingClientRect();
+      star.style.left = e.clientX - offsetX - gateRect.left + "px";
+      star.style.top = e.clientY - offsetY - gateRect.top + "px";
+    });
+
+    star.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      star.classList.remove("dragging");
+      if (tryLight(e.clientX, e.clientY)) {
+        star.remove();
+      }
+    });
+  });
+})();
+
 const lightbox = document.querySelector(".lightbox");
 const lightboxImg = lightbox.querySelector("img");
 
@@ -346,5 +467,13 @@ if (rsvpFloat) {
     },
     { passive: true }
   );
-  setTimeout(showRsvpFloat, 5000);
+
+  // The fallback timer only makes sense once the dark gate is out of the
+  // way; otherwise it can fire while the page is still covered and overflow
+  // is locked. If the gate is still in the DOM, wait for it to finish.
+  if (document.getElementById("darkGate")) {
+    document.addEventListener("gate:done", () => setTimeout(showRsvpFloat, 5000), { once: true });
+  } else {
+    setTimeout(showRsvpFloat, 5000);
+  }
 }

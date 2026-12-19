@@ -1,0 +1,40 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" style="border:none;display:block;width:1024px;height:1000px" src="http://localhost:8911/index.html"></iframe>
+<script>
+const f = document.getElementById('f');
+f.onload = () => {
+  const doc = f.contentDocument;
+  const style = doc.createElement('style');
+  style.textContent = `
+    .gridline-v { position:fixed; top:0; bottom:0; width:1px; background:rgba(255,0,0,0.5); z-index:99999; }
+    .gridline-h { position:fixed; left:0; right:0; height:1px; background:rgba(255,0,0,0.5); z-index:99999; }
+    .gridlabel { position:fixed; color:red; font-size:10px; z-index:99999; background:white; }
+  `;
+  doc.head.appendChild(style);
+  for (let i = 0; i <= 10; i++) {
+    const v = doc.createElement('div');
+    v.className = 'gridline-v';
+    v.style.left = (i*10) + '%';
+    doc.body.appendChild(v);
+    const lbl = doc.createElement('div');
+    lbl.className = 'gridlabel';
+    lbl.style.left = (i*10) + '%';
+    lbl.style.top = '0px';
+    lbl.textContent = (i*10)+'%';
+    doc.body.appendChild(lbl);
+  }
+  for (let i = 0; i <= 10; i++) {
+    const h = doc.createElement('div');
+    h.className = 'gridline-h';
+    h.style.top = (i*10) + '%';
+    doc.body.appendChild(h);
+    const lbl = doc.createElement('div');
+    lbl.className = 'gridlabel';
+    lbl.style.top = (i*10) + '%';
+    lbl.style.left = '0px';
+    lbl.textContent = (i*10)+'%';
+    doc.body.appendChild(lbl);
+  }
+};
+</script>
+</body></html>

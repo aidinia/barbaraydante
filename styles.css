@@ -56,6 +56,7 @@ h2, h3, h4 {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
   padding: 6rem 1.25rem;
@@ -71,6 +72,189 @@ h2, h3, h4 {
 }
 
 .hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin-top: 4rem; }
+
+/* "Light the lamps" entrance gate: a dark overlay over the hero that lifts
+   as each lamp is lit by dragging its matching star onto it. The lamp and
+   star art is cropped from the same illustration as the hero background,
+   so each piece is positioned to land on top of its real counterpart
+   (the 3 hanging lanterns and two of the scattered sparkles). */
+body.gate-open { overflow: hidden; }
+
+.dark-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.dark-gate-overlay {
+  position: absolute;
+  inset: 0;
+  background: #0a0a14;
+  opacity: 0.9;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.dark-gate-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 80%);
+  margin: 0;
+  text-align: center;
+  color: #f3e9d2;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+/* Positioned the same way as the stars below: measured each lamp crop's
+   glow centroid and matched it against the real lantern positions baked
+   into Presentacion left.png. All three share the master's own (0,0)
+   origin (no horizontal/vertical trim offset), so only their width/height
+   (= their own crop size as a fraction of the master's 1235x1080 canvas)
+   differ. Dim but not fully invisible while unlit, so there's a visible
+   hint of where to drag a star. */
+.gate-lamp {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  opacity: 0.25;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gate-lamp.lit { opacity: 1; }
+
+#gateLamp1 { width: 28.66%; height: 43.43%; }
+#gateLamp2 { width: 36.36%; height: 34.44%; }
+#gateLamp3 { width: 45.26%; height: 27.5%; }
+
+/* These wrapper boxes replicate accent-left/accent-right's own box exactly
+   (same aspect ratio as Presentacion left/right.png, same height:100%,
+   same left:0/right:0 anchor) so that percentages inside them map 1:1 to
+   pixel coordinates in those master images. The star crops' positions
+   below were measured directly against the master artwork (pixel-matching
+   each crop's content centroid to its counterpart star drawn in
+   Presentacion left/right.png), not guessed. */
+.gate-star-anchor {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gate-star-anchor-left { left: 0; aspect-ratio: 1235 / 1080; }
+.gate-star-anchor-right { right: 0; aspect-ratio: 632 / 1080; }
+
+.gate-star {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  cursor: grab;
+  z-index: 3;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.gate-star.dragging { cursor: grabbing; }
+
+#gateStar1 {
+  left: 0%;
+  top: 0%;
+  width: 61.54%;
+  height: 31.76%;
+  background-image: url("img/presentacion/star1.png");
+}
+
+#gateStar2 {
+  left: 2.43%;
+  top: 0%;
+  width: 97.15%;
+  height: 13.06%;
+  background-image: url("img/presentacion/star2.png");
+}
+
+#gateStar3 {
+  left: 44.53%;
+  top: 0%;
+  width: 55.22%;
+  height: 33.24%;
+  background-image: url("img/presentacion/star3.png");
+}
+
+.dark-gate-skip {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid #f3e9d2;
+  background: none;
+  color: #f3e9d2;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.6s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dark-gate-skip:hover,
+.dark-gate-skip:focus-visible {
+  background: #f3e9d2;
+  color: #0a0a14;
+  outline: none;
+}
+
+.dark-gate.gate-done .dark-gate-overlay,
+.dark-gate.gate-done .dark-gate-text,
+.dark-gate.gate-done .dark-gate-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile uses different hero artwork (Presentación top mobile.png) with only
+   2 lanterns and 2 stars drawn in it, so it gets its own anchor + lamp/star
+   set, measured the same way against that image (also offset (0,0): each
+   crop's own canvas origin lines up with the master's). Hidden on desktop;
+   swapped in for the two desktop anchors at the 560px breakpoint below. */
+.gate-mobile-anchor {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 523 / 427;
+  pointer-events: none;
+}
+
+#gateLamp1Mobile { width: 21.03%; height: 80.56%; }
+#gateLamp2Mobile { width: 28.49%; height: 53.40%; }
+
+#gateStar1Mobile {
+  left: 0%;
+  top: 0%;
+  width: 32.31%;
+  height: 75.64%;
+  background-image: url("img/presentacion/star1Mobile.png");
+}
+
+#gateStar2Mobile {
+  left: 0%;
+  top: 0%;
+  width: 94.07%;
+  height: 52.22%;
+  background-image: url("img/presentacion/star2Mobile.png");
+}
 
 .accent {
   position: absolute;
@@ -864,6 +1048,10 @@ body.modal-open { overflow: hidden; }
 
   .accent { display: none; }
   .hero-bottom { display: none; }
+  .gate-star-anchor-left,
+  .gate-star-anchor-right { display: none; }
+  .gate-mobile-anchor { display: block; }
+  .dark-gate-text { font-size: 1.05rem; }
   .card p { max-width: 100%; font-size: 1.05rem; }
 
   .hero-mobile { display: block; }
@@ -880,6 +1068,7 @@ body.modal-open { overflow: hidden; }
     right: 0;
     width: auto;
     height: 42vh;
+    height: 42svh;
     max-width: none;
   }
 

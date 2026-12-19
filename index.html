@@ -12,24 +12,6 @@
 </head>
 <body>
 
-<dialog class="puzzle-gate" id="puzzleGate" aria-label="Acertijo de bienvenida">
-  <div class="puzzle-card">
-    <p class="puzzle-eyebrow">Antes de entrar</p>
-    <h2 class="puzzle-title">Ordena las piezas</h2>
-    <p class="puzzle-hint">Arrastra cada pieza a su fila y ordénalas de izquierda a derecha para revelar la frase.</p>
-    <div class="puzzle-scramble" id="puzzleScramble">
-      <div class="puzzle-row-guide" data-row="1"></div>
-      <div class="puzzle-row-guide" data-row="2"></div>
-      <div class="puzzle-row-guide" data-row="3"></div>
-    </div>
-    <p class="puzzle-feedback" id="puzzleFeedback" aria-live="polite"></p>
-    <div class="puzzle-actions">
-      <button class="puzzle-check" id="puzzleCheck" type="button">Comprobar</button>
-      <button class="puzzle-skip" id="puzzleSkip" type="button">Saltar por ahora</button>
-    </div>
-  </div>
-</dialog>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="wobbly1" x="-20%" y="-20%" width="140%" height="140%">
     <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="7" result="noise"></feTurbulence>
@@ -42,6 +24,27 @@
 </svg>
 
 <section class="hero" id="bienvenidos">
+  <div class="dark-gate" id="darkGate">
+    <div class="dark-gate-overlay" id="darkGateOverlay"></div>
+    <p class="dark-gate-text">Está muy oscuro, ayúdanos a prender las lámparas para iniciar esta aventura.</p>
+    <button class="dark-gate-skip" id="darkGateSkip" type="button">Omitir</button>
+    <div class="gate-star-anchor gate-star-anchor-left">
+      <img class="gate-lamp" id="gateLamp1" data-lamp="1" src="img/presentacion/lamp1.png" alt="">
+      <img class="gate-lamp" id="gateLamp2" data-lamp="2" src="img/presentacion/lamp2.png" alt="">
+      <img class="gate-lamp" id="gateLamp3" data-lamp="3" src="img/presentacion/lamp3.png" alt="">
+      <div class="gate-star" id="gateStar1" data-star="1"></div>
+    </div>
+    <div class="gate-star-anchor gate-star-anchor-right">
+      <div class="gate-star" id="gateStar2" data-star="2"></div>
+      <div class="gate-star" id="gateStar3" data-star="3"></div>
+    </div>
+    <div class="gate-mobile-anchor">
+      <img class="gate-lamp" id="gateLamp1Mobile" src="img/presentacion/lamp1Mobile.png" alt="">
+      <img class="gate-lamp" id="gateLamp2Mobile" src="img/presentacion/lamp2Mobile.png" alt="">
+      <div class="gate-star" id="gateStar1Mobile"></div>
+      <div class="gate-star" id="gateStar2Mobile"></div>
+    </div>
+  </div>
   <img class="hero-bottom" src="img/presentacion/Presentaci%C3%B3n%20bottom.png" alt="" aria-hidden="true">
   <img class="accent accent-left" src="img/presentacion/Presentacion%20left.png" alt="" aria-hidden="true">
   <img class="accent accent-right" src="img/presentacion/Presentacion%20right.png" alt="" aria-hidden="true">
