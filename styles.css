@@ -225,9 +225,9 @@ h2, h3, h4 {
 #historia::after,
 #programa::after,
 #preguntas::after,
-#preguntas::before,
 #alojarse::before,
 #viaje::before ,
+#rsvp::before,
 #regalos::before {
   content: none;
 }
